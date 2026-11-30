@@ -1,0 +1,40 @@
+﻿# OS
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# PHP / Laravel
+/vendor/
+apps/api/vendor/
+apps/web-admin/vendor/
+*.log
+
+# Node
+node_modules/
+*.tsbuildinfo
+
+# Flutter / Dart
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+
+# Docker
+infra/docker/data/
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Coverage / test output
+coverage/
+.phpunit.result.cache
