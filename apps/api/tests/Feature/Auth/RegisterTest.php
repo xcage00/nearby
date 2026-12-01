@@ -6,7 +6,6 @@ namespace Tests\Feature\Auth;
 
 use App\Enums\RoleName;
 use App\Enums\UserStatus;
-use App\Models\RoleAssignment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -117,8 +116,19 @@ class RegisterTest extends TestCase
 
     public function test_registered_user_can_use_token_to_access_me_endpoint(): void
     {
-        // /me doesn't exist yet — this test is a forward-looking placeholder
-        // for the next step. We'll enable it once /me is implemented.
-        $this->markTestSkipped('/me endpoint not implemented yet');
+        $response = $this->postJson('/api/v1/auth/register', [
+            'name' => 'Alice',
+            'email' => 'alice@example.test',
+            'password' => 'Password123!',
+            'password_confirmation' => 'Password123!',
+        ])->assertStatus(201);
+
+        $token = $response->json('data.token');
+
+        $this->withHeader('Authorization', "Bearer {$token}")
+            ->getJson('/api/v1/auth/me')
+            ->assertOk()
+            ->assertJsonPath('data.user.email', 'alice@example.test')
+            ->assertJsonPath('data.roles', ['customer']);
     }
 }
