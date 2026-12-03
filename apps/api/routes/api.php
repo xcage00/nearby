@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\Auth\MeController;
 use App\Http\Controllers\Api\V1\Auth\RegisterController;
 use App\Http\Controllers\Api\V1\Property\ListPropertiesController;
 use App\Http\Controllers\Api\V1\Property\ShowPropertyController;
+use App\Http\Controllers\Api\V1\Provider\CreatePropertyController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -23,4 +24,10 @@ Route::prefix('v1')->group(function () {
 
     Route::get('properties', ListPropertiesController::class);
     Route::get('properties/{publicId}', ShowPropertyController::class);
+
+    Route::prefix('provider')
+        ->middleware('auth:sanctum')
+        ->group(function () {
+            Route::post('properties', CreatePropertyController::class);
+        });
 });

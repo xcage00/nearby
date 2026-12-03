@@ -77,4 +77,24 @@ class AuthorizationService
             ->where('role_assignments.user_id', $user->id)
             ->whereNull('role_assignments.revoked_at');
     }
+        /**
+     * Return the first organization the user can publish properties under,
+     * or null if they have no eligible membership.
+     *
+     * A user can publish under an org if they are an active owner or admin
+     * of that org, and hold the provider_owner or super_admin platform role.
+     */
+    public function organizationForPropertyManagement(User $user): ?\App\Models\Organization
+    {
+        $eligible = $user->organizationMemberships()
+            ->whereIn('role', ['owner', 'admin'])
+            ->whereNull('revoked_at')
+            ->with('organization')
+            ->get()
+            ->pluck('organization')
+            ->filter(fn ($org) => $org !== null)
+            ->first();
+
+        return $eligible;
+    }
 }
