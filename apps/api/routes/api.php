@@ -6,6 +6,8 @@ use App\Http\Controllers\Api\V1\Auth\LoginController;
 use App\Http\Controllers\Api\V1\Auth\LogoutController;
 use App\Http\Controllers\Api\V1\Auth\MeController;
 use App\Http\Controllers\Api\V1\Auth\RegisterController;
+use App\Http\Controllers\Api\V1\Property\ListPropertiesController;
+use App\Http\Controllers\Api\V1\Property\ShowPropertyController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -18,4 +20,7 @@ Route::prefix('v1')->group(function () {
             Route::post('logout', LogoutController::class);
         });
     });
+
+    Route::get('properties', ListPropertiesController::class);
+    Route::get('properties/{publicId}', ShowPropertyController::class);
 });
